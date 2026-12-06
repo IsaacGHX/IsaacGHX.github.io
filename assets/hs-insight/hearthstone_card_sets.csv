@@ -1,0 +1,72 @@
+﻿order,set_en,set_zh_cn,release_date,collectible,count_scope,type,notes
+1,Basic,基本,2014-03-11,133,base,core,143 after 10 Demon Hunter cards (2020-04-02); retired 2021-03-30 into Legacy
+2,Classic,经典,2014-03-11,245,base,core,wiki.gg + Wikipedia say 240; HearthstoneJSON 2014/2016 builds tag 245 (110 neutral + 135 class) - picked 245; 240 when retired 2021-03-30
+3,Curse of Naxxramas,纳克萨玛斯的诅咒,2014-07-22,30,base,adventure,
+4,Goblins vs Gnomes,地精大战侏儒,2014-12-08,123,base,expansion,
+5,Blackrock Mountain,黑石山的火焰,2015-04-02,31,base,adventure,
+6,The Grand Tournament,冠军的试炼,2015-08-24,132,base,expansion,
+7,The League of Explorers,探险者协会,2015-11-12,45,base,adventure,
+8,Whispers of the Old Gods,上古之神的低语,2016-04-26,134,base,expansion,first Standard rotation day
+9,One Night in Karazhan,卡拉赞之夜,2016-08-11,45,base,adventure,
+10,Mean Streets of Gadgetzan,龙争虎斗加基森,2016-12-01,132,base,expansion,
+11,Hall of Fame,荣誉室,2017-04-04,10,running total,special (Wild),grew to 13 (2018) / 22 (2019-04) / 24 (2019-07) / 35 (2020-03); dissolved 2021-03-30
+12,Journey to Un'Goro,勇闯安戈洛,2017-04-06,135,base,expansion,
+13,Knights of the Frozen Throne,冰封王座的骑士,2017-08-10,135,base,expansion,
+14,Kobolds & Catacombs,狗头人与地下世界,2017-12-07,135,base,expansion,
+15,The Witchwood,女巫森林,2018-04-12,135,base,expansion,6 cards in Hall of Fame 2019-2021
+16,The Boomsday Project,砰砰计划,2018-08-07,136,base,expansion,135 in 2019 build data; 136 in later builds
+17,Rastakhan's Rumble,拉斯塔哈的大乱斗,2018-12-04,135,base,expansion,
+18,Rise of Shadows,暗影崛起,2019-04-09,136,base,expansion,135 in launch build; 136 later
+19,Saviors of Uldum,奥丹姆奇兵,2019-08-06,135,base,expansion,
+20,Descent of Dragons,巨龙降临,2019-12-10,140,base,expansion,
+21,Galakrond's Awakening,迦拉克隆的觉醒,2020-01-21,35,base,adventure,
+22,Demon Hunter Initiate,恶魔猎手新兵,2020-04-07,20,base,special,unlocked 2020-04-02 and playable from 04-07
+23,Ashes of Outland,外域的灰烬,2020-04-07,135,base,expansion,
+24,Scholomance Academy,通灵学园,2020-08-06,135,base,expansion,
+25,Madness at the Darkmoon Faire,疯狂的暗月马戏团,2020-11-17,170,incl. mini-set (135+35),expansion,
+26,Darkmoon Races,暗月竞速赛,2021-01-21,35,mini-set,mini-set,
+27,Core 2021,核心,2021-03-30,235,base,core,replaces Basic + Classic
+28,Legacy,怀旧,2021-03-30,412,at creation,special (Wild),LEGACY 167 + EXPERT1 245 (Wikipedia says 402); now 218 (wiki.gg) or 230 (latest build) + EXPERT1
+29,Forged in the Barrens,贫瘠之地的锤炼,2021-03-30,170,incl. mini-set (135+35),expansion,
+30,Wailing Caverns,哀嚎洞穴,2021-06-03,35,mini-set,mini-set,
+31,United in Stormwind,暴风城下的集结,2021-08-03,170,incl. mini-set (135+35),expansion,
+32,Deadmines,死亡矿井,2021-11-02,35,mini-set,mini-set,
+33,Fractured in Alterac Valley,奥特兰克的决裂,2021-12-07,170,incl. mini-set (135+35),expansion,
+34,Onyxia's Lair,奥妮克希亚的巢穴,2022-02-15,35,mini-set,mini-set,
+35,Core 2022,核心,2022-04-12,250,at refresh,core,+32 Death Knight cards 2022-12-06 -> 282
+36,Voyage to the Sunken City,探寻沉没之城,2022-04-12,170,incl. mini-set (135+35),expansion,
+37,Throne of the Tides,潮汐王座,2022-06-01,35,mini-set,mini-set,
+38,Murder at Castle Nathria,纳斯利亚堡的悬案,2022-08-02,170,incl. mini-set (135+35),expansion,
+39,Maw and Disorder,混乱噬渊,2022-09-27,35,mini-set,mini-set,
+40,March of the Lich King,巫妖王的进军,2022-12-06,183,incl. mini-set (145+38),expansion,
+41,Path of Arthas,阿尔萨斯之路,2022-12-06,26,base,special,
+42,Return to Naxxramas,重返纳克萨玛斯,2023-02-14,38,mini-set,mini-set,
+43,Core 2023,核心,2023-04-11,282,at refresh,core,70 in / 70 out; +2 auras 2023-07 (284)
+44,Festival of Legends,传奇音乐节,2023-04-11,183,incl. mini-set (145+38),expansion,
+45,Audiopocalypse,音乐之劫,2023-05-31,38,mini-set,mini-set,CN name from press (CN servers offline 2023-01 to 2024-09)
+46,TITANS,泰坦诸神,2023-08-01,183,incl. mini-set (145+38),expansion,
+47,Caverns of Time,时光之穴,2023-08-31,147,base,special (Wild only),34 new + 113 reprints
+48,Fall of Ulduar,奥杜尔的陷落,2023-09-19,38,mini-set,mini-set,CN name from press
+49,Showdown in the Badlands,决战荒芜之地,2023-11-14,183,incl. mini-set (145+38),expansion,
+50,Delve into Deepholm,深入深岩之洲,2024-01-18,38,mini-set,mini-set,CN name from press
+51,Event,活动,2024-02-13,12,at launch,special,membership rotates; 4 (2025-03) / 12 (2026-03) / 27 (now)
+52,Core 2024,核心,2024-03-19,290,at refresh,core,refresh patched in 2024-03-11
+53,Whizbang's Workshop,威兹班的工坊,2024-03-19,183,incl. mini-set (145+38),expansion,
+54,Dr. Boom's Incredible Inventions,砰砰博士的疯狂发明,2024-05-14,38,mini-set,mini-set,CN name from press
+55,Perils in Paradise,胜地历险记,2024-07-23,183,incl. mini-set (145+38),expansion,
+56,The Traveling Travel Agency,行旅旅行社,2024-09-10,38,mini-set,mini-set,CN name from press
+57,The Great Dark Beyond,深暗领域,2024-11-05,194,incl. mini-set (145+49),expansion,
+58,Heroes of StarCraft,星际英雄传,2025-01-21,49,mini-set,mini-set,
+59,Core 2025,核心,2025-03-25,289,at refresh (build data),core,Blizzard announced 287; Wikipedia 288
+60,Into the Emerald Dream,漫游翡翠梦境,2025-03-25,183,incl. mini-set (145+38),expansion,
+61,Embers of the World Tree,世界之树的余烬,2025-05-13,38,mini-set,mini-set,
+62,The Lost City of Un'Goro,安戈洛龟途,2025-07-08,183,incl. mini-set (145+38),expansion,
+63,Day of Rebirth,重生之日,2025-09-02,38,mini-set,mini-set,
+64,Across the Timeways,穿越时间流,2025-11-04,183,incl. mini-set (145+38),expansion,
+65,Echoes of the Infinite,永恒回响,2026-01-13,38,mini-set,mini-set,
+66,Core 2026,核心,2026-03-17,288,at refresh (build data),core,wiki.gg now 289; Wikipedia 288
+67,CATACLYSM,大地的裂变,2026-03-17,164,incl. class set (135+29),expansion,
+68,Restoration of Azeroth,治愈艾泽拉斯,2026-05-05,29,class set,class set (replaces mini-sets),4 classes x 7 + 1 neutral
+69,Escape from Violet Hold,逃离紫罗兰监狱,2026-07-07,164,incl. class set (135+29),expansion,
+70,Azeroth's Most Wanted,艾泽拉斯头号通缉,2026-08-25,29,class set,class set (replaces mini-sets),4 classes x 7 + 1 neutral
+71,Reign of the Black Empire,黑暗帝国的统治,2026-10-20,135,base (no class set yet),expansion,newest set as of 2026-12
