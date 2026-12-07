@@ -7,6 +7,8 @@
   function el(tag, attrs, parent, text) {
     var n = document.createElementNS(NS, tag);
     for (var k in attrs) if (attrs[k] != null) n.setAttribute(k, attrs[k]);
+    // the stylesheet sets a default svg text size; an explicit font-size must win over it
+    if (attrs['font-size'] != null) n.style.fontSize = attrs['font-size'] + 'px';
     if (text != null) n.textContent = text;
     if (parent) parent.appendChild(n);
     return n;
@@ -374,10 +376,11 @@
       { n: T('改进策略', 'Improve policy'), s: T('更新概念层与策略先验；用旧对局回放做正则，避免遗忘旧模式（狂野）。', 'Update the concept layer and policy prior; regularize with old replays to avoid forgetting older formats (Wild).') },
       { n: T('修改模拟器', 'Update simulator'), s: T('为新机制写 / 修实现代码并做差分测试；没见过或写错的词条可能直接让模拟器崩溃，这一步必须带回归测试。', 'Write or fix implementations of new mechanics and diff-test them; an unseen or mis-implemented keyword can crash the simulator, so this step needs regression tests.') },
       { n: T('修改训练策略', 'Update training'), s: T('调整自博弈对手池、课程、奖励权重（胜率、时长、能耗），决定这次要花多少算力。', 'Adjust the self-play opponent pool, curriculum and reward weights (win rate, game length, energy), and decide how much compute to spend.') },
+      { n: T('构建套牌', 'Build a deck for the meta'), s: T('根据当前环境的卡组分布与克制关系（图 3），组一套适合当前环境的套牌：上线前「理论组卡」，上线后用环境数据修正。同一套卡在不同分段强弱不同，还要考虑智能体自己的水平。', 'Assemble a deck suited to the current meta from its deck distribution and matchups (Figure 3): theorycraft before launch, then correct it with meta data. The same deck is stronger or weaker at different ranks, so the agent\'s own skill matters too.') },
       { n: T('实战测试', 'Real-world test'), s: T('在真实环境中评测：胜率、每回合思考时间、每焦耳胜场。', 'Evaluate in the real environment: win rate, thinking time per turn, wins per joule.') },
-      { n: T('反馈修改', 'Feedback & fix'), s: T('对照真实结算修补模拟器（触发顺序、新词条的边界情况、动画与时限），缩小 sim-to-real gap；同时用实战暴露的失败（漏斩杀、误判克制关系）在线小步微调，并把失败案例写回下一轮的知识与测试集。', 'Patch the simulator against real outcomes (trigger order, edge cases of new keywords, animations and timers) to shrink the sim-to-real gap; meanwhile fine-tune in small online steps on failures exposed in play (missed lethal, misjudged matchups) and write them back into the next round\'s knowledge and test set.') }
+      { n: T('反馈修改', 'Feedback & fix'), s: T('对照真实结算修补模拟器（触发顺序、新词条的边界情况、动画与时限），缩小 sim-to-real gap；同时随环境变化调整套牌，用实战暴露的失败（漏斩杀、误判克制关系）在线小步微调，并把失败案例写回下一轮的知识与测试集。', 'Patch the simulator against real outcomes (trigger order, edge cases of new keywords, animations and timers) to shrink the sim-to-real gap; meanwhile adjust the deck as the meta shifts and fine-tune in small online steps on failures exposed in play (missed lethal, misjudged matchups) and write them back into the next round\'s knowledge and test set.') }
     ];
-    var bw = 128, bh = 68, gap = (W - 40 - nodes.length * bw) / (nodes.length - 1), y = 118;
+    var bw = 116, bh = 68, gap = (W - 40 - nodes.length * bw) / (nodes.length - 1), y = 118;
     var nx = function (i) { return 20 + i * (bw + gap); };
 
     root.innerHTML = '';
@@ -388,14 +391,17 @@
     arrowDefs(svg, arrId);
     var tip = makeTip(root);
 
-    var split = nx(4) - gap / 2;
+    var split = nx(5) - gap / 2;
     el('rect', { x: 8, y: 40, width: split - 8, height: 170, 'class': 'phase-pro' }, svg);
     el('rect', { x: split, y: 40, width: W - 8 - split, height: 170, 'class': 'phase-ada' }, svg);
-    el('text', { x: 20, y: 62 }, svg, T('Proactive learning · 实战前主动学习', 'Proactive learning · before release'));
-    el('text', { x: 20, y: 80, 'class': 'muted', 'font-size': 11 }, svg, T('新扩展包公布 → 正式上线之间的窗口期', 'Window between expansion reveal and release'));
-    el('text', { x: split + 12, y: 62 }, svg, T('Adaptive finetuning · 实战后自适应', 'Adaptive finetuning · after release'));
+    el('text', { x: 20, y: 58 }, svg, T('Proactive learning · 实战前主动学习', 'Proactive learning · before release'));
+    el('text', { x: 20, y: 76, 'class': 'muted', 'font-size': 11 }, svg, T('新扩展包公布 → 正式上线之间的窗口期', 'Window between expansion reveal and release'));
+    var adaW = W - 8 - split - 20;
+    var adaTitle = wrapLabel(T('Adaptive finetuning · 实战后自适应', 'Adaptive finetuning · after release'), adaW);
+    adaTitle.forEach(function (ln, k) { el('text', { x: split + 12, y: 58 + k * 16 }, svg, ln); });
+    var subY = 58 + adaTitle.length * 16 + 2;
     T('修模拟器 + 按对局反馈持续微调', 'Fix the simulator +\nkeep finetuning on game feedback').split('\n').forEach(function (ln, k) {
-      el('text', { x: split + 12, y: 80 + k * 14, 'class': 'muted', 'font-size': 11 }, svg, ln);
+      el('text', { x: split + 12, y: subY + k * 13, 'class': 'muted', 'font-size': 11 }, svg, ln);
     });
     el('line', { x1: split, x2: split, y1: 34, y2: 216, 'class': 'axis', 'stroke-dasharray': '4 3' }, svg);
 

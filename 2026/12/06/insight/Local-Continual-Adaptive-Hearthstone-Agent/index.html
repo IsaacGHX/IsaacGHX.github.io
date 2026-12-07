@@ -28,7 +28,7 @@
  --dark-background: url('/img/building_night.webp');
  --light-background: url('/img/building_bright.webp');
  --theme-encrypt-confirm: 'confirm'
-}</style><meta name="generator" content="Hexo 7.3.0"></head><body><div class="loading" style="opacity: 0;"><div class="loadingBar left"></div><div class="loadingBar right"></div></div><main><header class="closed"><div class="navBtn"><i class="navBtnIcon"><span class="navBtnIconBar"></span><span class="navBtnIconBar"></span><span class="navBtnIconBar"></span></i></div><nav><div class="navItem" id="search-header"><span class="navItemTitle"><input autocomplete="off" autocorrect="off" autocapitalize="none" placeholder="Search" spellcheck="false" maxlength="50" type="text" id="search-input"></span></div><div class="navItem" id="search-holder"></div><div class="search-popup" tabindex="0"><div id="search-result"></div></div><ol class="navContent"><li class="navItem"><a class="navBlock" href="/"><span class="navItemTitle">Home</span></a></li><li class="navItem"><a class="navBlock" href="/about/"><span class="navItemTitle">About</span></a></li><li class="navItem"><a class="navBlock" href="/publication/"><span class="navItemTitle">Publication</span></a></li><li class="navItem"><a class="navBlock" href="/contact/"><span class="navItemTitle">Contact</span></a></li><li class="navItem" matchdata="categories,tags"><a class="navBlock" href="/archives/"><span class="navItemTitle">Archives</span></a></li></ol></nav></header><article><div id="post-bg"><div id="post-title"><h1>How Far Are We from a Local, Continual, Adaptive Intelligence that Can Auto-Play Hearthstone?</h1><div id="post-info"><span>First Post: </span><div class="control"><time datetime="2026-12-07T04:00:00.000Z" id="date"> 2026-12-06</time></div><span>Last Update: </span><div class="control"><time datetime="2026-12-06T12:21:13.871Z" id="updated"> 2026-12-06</time></div><span>Word Count: </span><div class="control">9.6k</div><span>Read Time: </span><div class="control">59 min</div><span>Page View: </span><span class="control" id="busuanzi_value_page_pv">loading...</span></div></div><hr><div id="post-content"><p><link rel="stylesheet" href="/assets/hs-insight/hs-insight.css"></p>
+}</style><meta name="generator" content="Hexo 7.3.0"></head><body><div class="loading" style="opacity: 0;"><div class="loadingBar left"></div><div class="loadingBar right"></div></div><main><header class="closed"><div class="navBtn"><i class="navBtnIcon"><span class="navBtnIconBar"></span><span class="navBtnIconBar"></span><span class="navBtnIconBar"></span></i></div><nav><div class="navItem" id="search-header"><span class="navItemTitle"><input autocomplete="off" autocorrect="off" autocapitalize="none" placeholder="Search" spellcheck="false" maxlength="50" type="text" id="search-input"></span></div><div class="navItem" id="search-holder"></div><div class="search-popup" tabindex="0"><div id="search-result"></div></div><ol class="navContent"><li class="navItem"><a class="navBlock" href="/"><span class="navItemTitle">Home</span></a></li><li class="navItem"><a class="navBlock" href="/about/"><span class="navItemTitle">About</span></a></li><li class="navItem"><a class="navBlock" href="/publication/"><span class="navItemTitle">Publication</span></a></li><li class="navItem"><a class="navBlock" href="/contact/"><span class="navItemTitle">Contact</span></a></li><li class="navItem" matchdata="categories,tags"><a class="navBlock" href="/archives/"><span class="navItemTitle">Archives</span></a></li></ol></nav></header><article><div id="post-bg"><div id="post-title"><h1>How Far Are We from a Local, Continual, Adaptive Intelligence that Can Auto-Play Hearthstone?</h1><div id="post-info"><span>First Post: </span><div class="control"><time datetime="2026-12-07T04:00:00.000Z" id="date"> 2026-12-06</time></div><span>Last Update: </span><div class="control"><time datetime="2026-12-07T01:11:28.701Z" id="updated"> 2026-12-06</time></div><span>Word Count: </span><div class="control">9.8k</div><span>Read Time: </span><div class="control">59 min</div><span>Page View: </span><span class="control" id="busuanzi_value_page_pv">loading...</span></div></div><hr><div id="post-content"><p><link rel="stylesheet" href="/assets/hs-insight/hs-insight.css"></p>
 <div class="hs-lang" role="group" aria-label="Language"><button type="button" data-set-lang="en" aria-pressed="true" lang="en">English</button><button type="button" data-set-lang="zh" aria-pressed="false" lang="zh-CN">中文</button></div>
 
 <div class="hs-lang-block" data-lang-block="en" data-hs-lang="en" lang="en"><!-- lang-block:en -->
@@ -608,10 +608,11 @@ Therefore, "auto-play" in this post <b>refers only to agents in offline simulato
 <li><strong>Improve the policy</strong>: update the concept layer and the policy prior, without forgetting the old ones;</li>
 <li><strong>Modify the simulator</strong>: implement the new mechanics and run regression tests (this step is the “LLM builds the environment” that AutoTavern demonstrated);</li>
 <li><strong>Modify the training strategy</strong>: adjust the self-play opponent pool, the curriculum, and the weights on win rate / duration / energy in the reward;</li>
+<li><strong>Build a deck for the current meta</strong>: assemble a deck suited to the current environment from its deck distribution and matchups (theorycraft before launch, then correct it with meta data after launch);</li>
 <li><strong>Test in practice</strong>: validate in the real environment;</li>
-<li><strong>Revise from feedback</strong>: patch the simulator against real resolutions (trigger order, edge cases of new keywords), treating the sim-to-real gap as an error to be continually reduced; at the same time, write the failures exposed in practice back into the next round.</li>
+<li><strong>Revise from feedback</strong>: patch the simulator against real resolutions (trigger order, edge cases of new keywords), treating the sim-to-real gap as an error to be continually reduced; at the same time, adjust the deck as the meta shifts and write the failures exposed in practice back into the next round.</li>
 </ol>
-<p>The first four steps take place in the window <strong>before</strong> the new cards go live; this is <strong>proactive learning</strong>: there is no real game data at all, only “reading” and “mental simulation”, and the simulator can only be implemented by “guessing” from the card text. The last two steps take place <strong>after</strong> launch; this is <strong>adaptive finetuning</strong>: real resolutions start flowing in, and the agent patches the simulator while updating its policy in small steps based on the feedback. Top human players follow exactly the same rhythm: “theorycraft” decks when the new cards are revealed, then make corrections on the ladder in the first week after launch.</p>
+<p>The first five steps take place in the window <strong>before</strong> the new cards go live; this is <strong>proactive learning</strong>: there is no real game data at all, only “reading” and “mental simulation”, and the simulator can only be implemented by “guessing” from the card text. The last two steps take place <strong>after</strong> launch; this is <strong>adaptive finetuning</strong>: real resolutions start flowing in, and the agent patches the simulator while updating its policy in small steps based on the feedback. Top human players follow exactly the same rhythm: “theorycraft” decks when the new cards are revealed, then make corrections on the ladder in the first week after launch.</p>
 <div class="hs-fig" data-hs-fig="rsi" data-hs-lang="en"></div>
 
 <p>The most meaningful metric for an agent’s level in this loop may not be its final win rate, but rather: <strong>from the announcement of an expansion to getting back to a stable level, how many days, how many plates of spaghetti, and how much human intervention did it take?</strong></p>
@@ -650,6 +651,11 @@ Therefore, "auto-play" in this post <b>refers only to agents in offline simulato
 <td>Keeping up with the continually updated card pool</td>
 <td>Simulator maintenance is the biggest bottleneck; there are already attempts to rewrite simulators automatically with LLMs</td>
 <td>🟠 An engineering challenge</td>
+</tr>
+<tr>
+<td>Building a deck suited to the current meta</td>
+<td>Evolutionary deckbuilding, Q-DeckRec and ByteRL’s end-to-end deck building exist, but mostly on a fixed card pool against fixed opponents; best-responding to a meta that shifts every week, while accounting for the agent’s own skill (the same deck is stronger or weaker at different ranks), has no mature solution yet</td>
+<td>🟠 Foundations exist, but nothing that keeps up with the meta</td>
 </tr>
 <tr>
 <td>Real-time strategic recommendations like “Hearthstone Box”</td>
@@ -1314,10 +1320,11 @@ Therefore, "auto-play" in this post <b>refers only to agents in offline simulato
 <li><strong>改进策略</strong>：更新概念层和策略先验，同时不能忘掉旧的；</li>
 <li><strong>修改模拟器</strong>：为新机制写实现、做回归测试（这一步就是 AutoTavern 展示的「LLM 造环境」）；</li>
 <li><strong>修改训练策略</strong>：调整自博弈对手池、课程、奖励里胜率 / 时长 / 能耗的权重；</li>
+<li><strong>构建套牌</strong>：根据当前环境的卡组分布与克制关系，组一套适合当前环境的套牌（上线前是「理论组卡」，上线后再用环境数据修正）；</li>
 <li><strong>实战测试</strong>：在真实环境中检验；</li>
-<li><strong>反馈修改</strong>：对照真实结算修补模拟器（触发顺序、新词条的边界情况），把 sim-to-real gap 当成一个需要持续缩小的误差；同时把实战暴露的失败写回下一轮。</li>
+<li><strong>反馈修改</strong>：对照真实结算修补模拟器（触发顺序、新词条的边界情况），把 sim-to-real gap 当成一个需要持续缩小的误差；同时随环境变化调整套牌，并把实战暴露的失败写回下一轮。</li>
 </ol>
-<p>前四步发生在新卡上线<strong>之前</strong>的窗口期，是 <strong>proactive learning（主动学习）</strong>：没有任何真实对局数据，只能靠「读」和「推演」，模拟器也只能按卡牌文本「猜」着实现。后两步发生在上线<strong>之后</strong>，是 <strong>adaptive finetuning（自适应微调）</strong>：真实结算开始流入，智能体一边修模拟器、一边根据反馈小步更新策略。人类高手的节奏其实一模一样：新卡公布时先「理论组卡」，上线第一周再在天梯上修正。</p>
+<p>前五步发生在新卡上线<strong>之前</strong>的窗口期，是 <strong>proactive learning（主动学习）</strong>：没有任何真实对局数据，只能靠「读」和「推演」，模拟器也只能按卡牌文本「猜」着实现。后两步发生在上线<strong>之后</strong>，是 <strong>adaptive finetuning（自适应微调）</strong>：真实结算开始流入，智能体一边修模拟器、一边根据反馈小步更新策略。人类高手的节奏其实一模一样：新卡公布时先「理论组卡」，上线第一周再在天梯上修正。</p>
 <div class="hs-fig" data-hs-fig="rsi"></div>
 
 <p>衡量一个智能体在这个循环里的水平，最有意义的指标也许不是最终胜率，而是：<strong>从扩展包公布到重新达到稳定水平，花了多少天、多少馒头、多少人工干预。</strong></p>
@@ -1356,6 +1363,11 @@ Therefore, "auto-play" in this post <b>refers only to agents in offline simulato
 <td>跟上卡池持续更新</td>
 <td>模拟器维护是最大瓶颈，已有用 LLM 自动重写模拟器的尝试</td>
 <td>🟠 工程难题</td>
+</tr>
+<tr>
+<td>构建一个适合当前环境的套牌</td>
+<td>已有进化组卡、Q-DeckRec、ByteRL 端到端组卡等工作，但大多在固定卡池、固定对手上；对每周变化的环境做最优反应，并兼顾智能体自身的水平（同一套卡在不同分段强弱不同），还没有成熟方案</td>
+<td>🟠 有基础，缺「随环境更新」</td>
 </tr>
 <tr>
 <td>像「炉石盒子」那样做实时战略推荐</td>
